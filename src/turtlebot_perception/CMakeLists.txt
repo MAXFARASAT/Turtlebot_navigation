@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.8)
+project(turtlebot_perception)
+
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(sensor_msgs REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(geometry_msgs REQUIRED)
+
+add_executable(obstacle_detector src/obstacle_detector.cpp)
+ament_target_dependencies(obstacle_detector rclcpp sensor_msgs std_msgs geometry_msgs)
+
+install(TARGETS
+  obstacle_detector
+  DESTINATION lib/${PROJECT_NAME})
+
+install(
+  DIRECTORY launch
+  DESTINATION share/${PROJECT_NAME}/
+)
+ament_package()

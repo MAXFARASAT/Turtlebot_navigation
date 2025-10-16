@@ -1,0 +1,13 @@
+Panels:
+  - Class: rviz_common/Displays
+  Name: Displays
+Visualization Manager:
+  Displays:
+    - Class: rviz_default_plugins/RobotModel
+      Name: RobotModel
+    - Class: rviz_default_plugins/LaserScan
+      Name: LaserScan
+      Topic: /scan
+    - Class: rviz_default_plugins/Path
+      Name: Global Path
+      Topic: /plan # nav2 global plan topic may vary

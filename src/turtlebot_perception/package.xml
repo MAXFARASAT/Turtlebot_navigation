@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>turtlebot_perception</name>
+  <version>0.1.0</version>
+  <description>Basic perception node for obstacle detection on TurtleBot3</description>
+
+  <maintainer email="abc@abc.com">Farasat</maintainer>
+  <license>Apache-2.0</license>
+
+  <!-- Build system -->
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- Dependencies -->
+  <exec_depend>rclcpp</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+
+  <!-- Build type -->
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

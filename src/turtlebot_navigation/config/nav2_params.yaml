@@ -1,0 +1,77 @@
+amcl:
+  ros__parameters:
+    use_sim_time: true
+    alpha1: 0.2
+    alpha2: 0.2
+    alpha3: 0.2
+    alpha4: 0.2
+    alpha5: 0.1
+    odom_frame_id: odom
+    base_frame_id: base_footprint
+    scan_topic: scan
+    min_particles: 500
+    max_particles: 2000
+
+controller_server:
+  ros__parameters:
+    use_sim_time: true
+    controller_frequency: 20.0
+    #controller_plugins: ["FollowPath"]
+
+    FollowPath:
+      plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+      max_vel_x: 0.22
+      min_vel_x: 0.1
+      max_vel_theta: 2.84
+      min_vel_theta: 1.0
+      acc_lim_x: 2.5
+      acc_lim_theta: 3.2
+      lateral_goal_tolerance: 0.1
+      yaw_goal_tolerance: 0.05
+      xy_goal_tolerance: 0.10
+      prune_plan: true
+
+
+planner_server:
+  ros__parameters:
+    planner_plugins: ["GridBased"]
+    GridBased:
+      plugin: "nav2_navfn_planner/NavfnPlanner"
+      tolerance: 0.5
+      use_astar: false
+      allow_unknown: true
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      use_sim_time: True
+      global_frame: map
+      robot_base_frame: base_link
+      update_frequency: 1.0
+      publish_frequency: 1.0
+      plugins: ["static_layer","obstacle_layer","inflation_layer"]
+
+bt_navigator:
+  ros__parameters:
+    use_sim_time: true
+
+waypoint_follower:
+  ros__parameters:
+    use_sim_time: true
+
+map_server:
+  ros__parameters:
+    use_sim_time: true
+    yaml_filename: "/opt/ros/humble/share/turtlebot3_navigation2/map/map.yaml"
+    
+lifecycle_manager:
+  ros__parameters:
+    use_sim_time: true
+    autostart: true
+    node_names:
+      - map_server
+      - amcl
+      - planner_server
+      - controller_server
+      - bt_navigator
+      - waypoint_follower
